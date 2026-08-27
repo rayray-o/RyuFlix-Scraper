@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stream Extractor & Engine Player</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- ArtPlayer and Hls dependencies -->
+    <script src="https://jsdelivr.net"></script>
+    <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Controls -->
+        <aside class="control-panel">
+            <h2>HLS Link Extractor</h2>
+            <p class="subtitle">Supports up to 11+ underlying embed video providers</p>
+            
+            <form id="scraper-form">
+                <div class="input-group">
+                    <label for="provider-url">Provider / Movie Page URL</label>
+                    <input type="url" id="provider-url" placeholder="https://provider-embed.com..." required>
+                </div>
+                <button type="submit" id="submit-btn">Extract & Play Stream</button>
+            </form>
+
+            <div class="output-box hidden" id="output-box">
+                <label>Direct Stream Endpoint URL:</label>
+                <div class="copy-wrapper">
+                    <input type="text" id="result-url" readonly>
+                    <button id="copy-btn">Copy</button>
+                </div>
+                <span class="tip">🔗 Connect this direct stream endpoint URL straight to your production app or external player.</span>
+            </div>
+            
+            <div id="loader" class="loader hidden">
+                <div class="spinner"></div>
+                <p>Analyzing iframe nested layers... Please wait.</p>
+            </div>
+        </aside>
+
+        <!-- Video Player Display Window -->
+        <main class="player-window">
+            <div id="artplayer-target">
+                <div class="player-placeholder">
+                    <p>Enter a target streaming provider link on the left panel to begin streaming inside ArtPlayer.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
